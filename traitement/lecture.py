@@ -36,3 +36,9 @@ def retirer_vides(df, rejets):
     df = ecarter(df, masque, "ligne_vide", rejets)
     masque = (df[COLONNES_OBLIGATOIRES] == "").any(axis=1)
     return ecarter(df, masque, "champ_vide", rejets)
+def valider_adresse_et_code_postal(df, rejets):
+    """Écarte les adresses non géocodables puis les codes postaux invalides."""
+    masque = ~df["adresse"].str.fullmatch(MOTIF_ADRESSE)
+    df = ecarter(df, masque, "adresse_illisible", rejets)
+    masque = ~df["code_postal"].str.fullmatch(MOTIF_CODE_POSTAL)
+    return ecarter(df, masque, "code_postal", rejets)
