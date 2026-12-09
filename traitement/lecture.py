@@ -61,3 +61,4 @@ def nettoyer(df):
     propre = retirer_doublons(propre, rejets)
     return propre.reset_index(drop=True), rejets
 if __name__ == "__main__":
+    brut = charger_csv("donnees.csv")
