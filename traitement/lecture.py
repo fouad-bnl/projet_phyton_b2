@@ -62,3 +62,4 @@ def nettoyer(df):
     return propre.reset_index(drop=True), rejets
 if __name__ == "__main__":
     brut = charger_csv("donnees.csv")
+    print(explorer(brut))
