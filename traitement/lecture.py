@@ -42,3 +42,9 @@ def valider_adresse_et_code_postal(df, rejets):
     df = ecarter(df, masque, "adresse_illisible", rejets)
     masque = ~df["code_postal"].str.fullmatch(MOTIF_CODE_POSTAL)
     return ecarter(df, masque, "code_postal", rejets)
+def valider_duree(df, rejets):
+    """Écarte les durées illisibles puis négatives ou nulles, et les convertit en entiers."""
+    duree = pd.to_numeric(df["duree_minutes"], errors="coerce")
+    df = ecarter(df, duree.isna(), "duree_illisible", rejets)
+    duree = pd.to_numeric(df["duree_minutes"])
+    masque = (duree <= 0) | (duree % 1 != 0)
