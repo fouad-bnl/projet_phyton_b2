@@ -64,3 +64,4 @@ if __name__ == "__main__":
     brut = charger_csv("donnees.csv")
     print(explorer(brut))
     donnees, compteurs = nettoyer(brut)
+    print(len(donnees), "lignes retenues")
