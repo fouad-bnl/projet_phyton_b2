@@ -50,6 +50,5 @@ def valider_duree(df, rejets):
     df["duree_minutes"] = pd.to_numeric(df["duree_minutes"]).astype(int)
     return df
 def retirer_doublons(df, rejets):
-    """Écarte les interventions saisies deux fois (toutes les colonnes identiques)."""
     masque = df.duplicated(keep="first")
     return ecarter(df, masque, "doublon", rejets)
