@@ -60,3 +60,4 @@ def nettoyer(df):
     propre = valider_duree(propre, rejets)
     propre = retirer_doublons(propre, rejets)
     return propre.reset_index(drop=True), rejets
+if __name__ == "__main__":
