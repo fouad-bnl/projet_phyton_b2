@@ -65,3 +65,4 @@ if __name__ == "__main__":
     print(explorer(brut))
     donnees, compteurs = nettoyer(brut)
     print(len(donnees), "lignes retenues")
+    print(compteurs)
