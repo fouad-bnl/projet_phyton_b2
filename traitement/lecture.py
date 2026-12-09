@@ -51,3 +51,4 @@ def valider_duree(df, rejets):
     df = ecarter(df, masque, "duree_invalide", rejets)
     df["duree_minutes"] = pd.to_numeric(df["duree_minutes"]).astype(int)
     return df
+def valider_
