@@ -13,13 +13,13 @@ def explorer(df):
     non_numeriques = []
     for colonne in COLONNES_NUMERIQUES:
         if not pd.api.types.is_numeric_dtype(df[colonne]):
-            non_numeriques.append(colonne
+            non_numeriques.append(colonne )
     return {
         "forme": df.shape,
         "colonnes": list(df.columns),
         "types": df.dtypes.astype(str).to_dict(),
-        "manquants": (texte = "").sum().to_dict(),
-        "non_numeriques": non_numerique
+        "manquants": (text == "").sum().to_dict(),
+        "non_numeriques": non_numeriques
     }
 def ecarter(df, masque, motif, rejets):
     rejets[motif] = int(masque.sum())
