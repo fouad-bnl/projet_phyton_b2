@@ -53,8 +53,10 @@ def retirer_doublons(df, rejets):
     masque = df.duplicated(keep="first")
     return ecarter(df, masque, "doublon", rejets)
 def nettoyer(df):
-    """Nettoie les interventions et renvoie (df_propre, rejets)."""
     rejets = {}
     propre = normaliser(df)
     propre = retirer_vides(propre, rejets)
     propre = valider_adresse_et_code_postal(propre, rejets)
+    propre = valider_duree(propre, rejets)
+    propre = retirer_doublons(propre, rejets)
+    return propre.reset_index(drop=True), rejets
