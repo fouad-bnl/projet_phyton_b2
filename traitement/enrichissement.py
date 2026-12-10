@@ -33,7 +33,6 @@ def geocoder_adresse(adresse, code_postal):
 
 
 def geocoder(df):
-    """Ajoute latitude, longitude et score. Renvoie aussi le nombre d'appels."""
     cache = {}
 
     for adresse, code_postal in zip(df["adresse"], df["code_postal"]):
