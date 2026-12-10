@@ -31,4 +31,43 @@ def par_technicien(df):
         .sort_values("duree_totale", ascending=False)
         .reset_index()
      )
-    return tableau.round(1)
+     return tableau.round(1)
+def par_type(df):
+    return (
+    df.groupby("type")
+    .agg(nb_interventions=("duree_minutes", "count"), duree_totale=("duree_minutes", "sum"))
+    .sort_values("duree_totale", ascending=False)
+    .reset_index()
+)
+def stats_durees(df):
+    durees = df["duree_minutes"].to_numpy()
+    if len(durees) == 0:
+        return None
+    return {
+        "duree_moyenne": round(float(np.mean(durees)), 1),
+        "ecart_type": round(float(np.std(durees)), 1),
+        "mediane": float(np.median(durees)),
+        "nb_plus_de_2h": int(np.sum(durees > 120)),
+    }
+def question_7(tableau):
+    if tableau.empty:
+        return None
+    plus_km = tableau.loc[tableau["km_parcourus"].idxmax(), "technicien"]
+    plus_long = tableau.loc[tableau["duree_totale"].idxmax(), "technicien"]
+    return {
+        "plus_de_km": plus_km,
+        "plus_longtemps": plus_long,
+        "meme_technicien": bool(plus_km == plus_long),
+    }
+def analyser(df):
+    tableau = par_technicien(df)
+    top5 = tableau.sort_values("km_parcourus", ascending=False).head(5)
+    return {
+        "par_technicien": tableau.to_dict(orient="records"),
+        "par_type": par_type(df).to_dict(orient="records"),
+        "durees": stats_durees(df),
+        "top5_km": top5[["technicien", "km_parcourus", "duree_totale"]].to_dict(orient="records"),
+        "question_7": question_7(tableau),
+    }
+if __name__ == "__main__":
+    print(round(float(haversine(48.8566, 2.3522, 45.7640, 4.8357)), 1))
