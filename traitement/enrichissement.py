@@ -51,7 +51,6 @@ def geocoder(df):
 
 
 def filtrer_geocodage(df, rejets):
-    """Retire les adresses introuvables ou dont le score est inférieur à 0,5."""
     df = ecarter(df, df["score"].isna(), "adresse_non_trouvee", rejets)
     df = ecarter(df, df["score"] < SEUIL_SCORE, "score_faible", rejets)
     return df.reset_index(drop=True)
