@@ -8,7 +8,6 @@ SEUIL_SCORE = 0.5
 
 
 def geocoder_adresse(adresse, code_postal):
-    """Renvoie latitude, longitude et score pour une adresse, ou None."""
     parametres = {"q": adresse, "postcode": code_postal, "limit": 1}
 
     try:
