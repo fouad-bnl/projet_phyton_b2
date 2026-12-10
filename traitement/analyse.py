@@ -18,3 +18,17 @@ def ajouter_distances(df):
     distances = haversine(lat_prec.to_numpy(), lon_prec.to_numpy(), lat, lon)
     ordonne["distance_km"] = np.round(np.nan_to_num(distances), 2)
     return ordonne
+def par_technicien(df):
+
+    tableau = (
+        df.groupby("technicien")
+        .agg(
+             nb_interventions=("duree_minutes", "count"),
+             duree_totale=("duree_minutes", "sum"),
+             duree_moyenne=("duree_minutes", "mean"),
+             km_parcourus=("distance_km", "sum"),
+         )
+        .sort_values("duree_totale", ascending=False)
+        .reset_index()
+     )
+    return tableau.round(1)
