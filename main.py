@@ -1,6 +1,3 @@
-
-"""Point d'entrée : lance la chaîne complète et affiche le bilan."""
-
 from traitement.lecture import charger_csv, explorer, nettoyer
 from traitement.enrichissement import geocoder, filtrer_geocodage
 from traitement.analyse import ajouter_distances, analyser
@@ -10,7 +7,6 @@ SOURCE = "donnees.csv"
 
 
 def afficher_exploration(infos):
-    """Affiche la forme, les types et les valeurs manquantes."""
     print("=== Exploration ===")
     print(f"Forme : {infos['forme'][0]} lignes x {infos['forme'][1]} colonnes")
     print("Types :", infos["types"])
@@ -19,7 +15,6 @@ def afficher_exploration(infos):
 
 
 def afficher_bilan(bilan):
-    """Affiche le bilan du nettoyage et du géocodage."""
     rejetees = sum(bilan["rejets"].values())
     taux = rejetees / bilan["lignes_lues"] * 100
 
@@ -35,7 +30,6 @@ def afficher_bilan(bilan):
 
 
 def afficher_resultats(resultats):
-    """Affiche les résultats de l'analyse."""
     print("\n=== Par technicien ===")
 
     for ligne in resultats["par_technicien"]:
@@ -83,7 +77,6 @@ def afficher_resultats(resultats):
 
 
 def main():
-    """Lit, nettoie, géocode, analyse, exporte puis affiche."""
 
     brut = charger_csv(SOURCE)
 
